@@ -1,0 +1,68 @@
+---
+title: "problem2"
+output: html_document
+---
+
+## (a)
+```{r}
+kernel_matrix_R = function(X, rho = 1){
+  n = length(X)
+  K = matrix(0, ncol = n, nrow = n)
+  for (i in 1:n){
+    for (j in 1:n){
+      K[i, j] = exp(-rho * sum((X[i, ] - X[j, ])^2))
+    }
+  }
+  return(K)
+}
+```
+
+## (b)
+```{r}
+library(Rcpp)
+
+cppFunction('
+            NumericMatrix kernel_matrix_cpp(NumericMatrix X, double rho = 1.0){
+  int n = X.nrow();
+  int p = X.ncol();
+  NumericMatrix K(n, n);
+  
+  for (int i = 0; i < n; i++){
+    for (int j = 0; j < n; j++){
+      double dist_sq = 0.0;
+      for (int k = 0; k < p; k++){
+        double diff = X(i, k) - X(j, k);
+        dist_sq += diff * diff;
+      }
+      K(i, j) = exp(-rho * dist_sq);
+    }
+  }
+  return(K);
+ }
+')
+```
+
+## (c)
+```{r}
+X = matrix(runif(1000), ncol = 1)
+
+library(microbenchmark)
+
+benchmark_results = microbenchmark(
+  R = kernel_matrix_R(X),
+  Rcpp = kernel_matrix_cpp(X),
+  times = 50
+)
+print(benchmark_results)
+```
+
+## (d)
+```{r}
+library(knitr)
+
+bench_summary <- summary(benchmark_results, unit = "ms")
+
+kable(bench_summary,
+      digits = 3)
+```
+

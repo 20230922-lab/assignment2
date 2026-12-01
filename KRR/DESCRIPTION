@@ -1,0 +1,16 @@
+Package: KRR
+Type: Package
+Title: Kernel Ridge Regression Modeling and Prediction
+Version: 0.1.0
+Authors@R: c(
+    person(
+      "Bo-Gyeong", "Choi",
+      email = "20230922@sungshin.ac.kr",
+      role = c("aut", "cre")
+    )
+  )
+Description: Description: Fits a Kernel Ridge Regression (KRR) model and predicts on new data.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Config/roxygen2/version: 8.1.1
